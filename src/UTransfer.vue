@@ -319,6 +319,7 @@ import { useComponentProps, useComponentSize, useInputMode, useUiloLocale } from
 import { UIcon } from '@uilo/kit-icon';
 import { UInput } from '@uilo/kit-input';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
+import { px } from '@uilo/kit-unit';
 import { useId } from '@uilo/kit-use-id';
 import { computed, h, reactive, ref, useSlots } from 'vue';
 
@@ -666,9 +667,7 @@ const listHeightStyle = computed<CSSProperties>(
   () =>
     ({
       '--uilo-transfer-list-height':
-        typeof props.listHeight === 'number'
-          ? `calc(${props.listHeight} * var(--uilo-unit))`
-          : props.listHeight,
+        typeof props.listHeight === 'number' ? px(props.listHeight) : props.listHeight,
     }) as CSSProperties,
 );
 
