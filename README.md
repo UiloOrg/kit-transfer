@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-transfer/blob/main/READM
 
 Move options between two lists with search highlighting and custom filtering, optional select-all, one-way add, target ordering, error/warning states, panel footer slot and per-item add/remove actions on touch devices.
 
-- Category：Form
-- Since：0.1.0
-- Repository：[UiloOrg/kit-transfer](https://github.com/UiloOrg/kit-transfer)
-- Documentation：[uilo.dev/components/transfer](https://uilo.dev/components/transfer)
+- Category: Form
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-transfer](https://github.com/UiloOrg/kit-transfer)
+- Documentation: [uiloorg.github.io/kit/components/transfer](https://uiloorg.github.io/kit/components/transfer)
 
 ## Install
 
