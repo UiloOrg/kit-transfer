@@ -11,6 +11,8 @@ import StatesDemo from '../../examples/StatesDemo.vue';
 import SubComponentsDemo from '../../examples/SubComponentsDemo.vue';
 import TargetOrderDemo from '../../examples/TargetOrderDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 const demos: Record<string, Component> = {
   basic: BasicDemo,
   sizes: SizesDemo,
@@ -22,6 +24,7 @@ const demos: Record<string, Component> = {
   slots: SlotsDemo,
   'sub-components': SubComponentsDemo,
   events: EventsDemo,
+  coverage: CoverageDemo,
 };
 
 const demo = new URLSearchParams(window.location.search).get('demo') ?? 'basic';
