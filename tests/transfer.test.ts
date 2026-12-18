@@ -99,6 +99,10 @@ describe('UTransfer', () => {
     await selectAll.trigger('click');
     expect(selectAll.attributes('aria-checked')).toBe('true');
     expect(wrapper.find(`${sourcePanel} .u-transfer__count`).text()).toBe('2 / 3');
+
+    await selectAll.trigger('click');
+    expect(selectAll.attributes('aria-checked')).toBe('false');
+    expect(wrapper.find(`${sourcePanel} .u-transfer__count`).text()).toBe('0 / 3');
   });
 
   it('禁用与只读阻止移动', async () => {
@@ -327,5 +331,94 @@ describe('UTransfer', () => {
     await wrapper.find(`${sourcePanel} input[type="checkbox"]`).setValue(true);
     await wrapper.findAll('.u-transfer__move')[1]!.trigger('click');
     expect(wrapper.emitted('move')?.at(-1)).toEqual([['a'], 'source', ['a']]);
+  });
+
+  it('透传内部复选框默认插槽', () => {
+    const wrapper = mount(UTransfer, {
+      props: { ...baseProps, modelValue: [] },
+      slots: {
+        'sub-component-checkbox-default': () => h('span', { class: 'custom-checkbox' }, 'custom'),
+      },
+    });
+    expect(wrapper.findAll(`${sourcePanel} .custom-checkbox`)).toHaveLength(3);
+  });
+
+  it('内部图标默认插槽支持模板与配置两种方式', () => {
+    const fromTemplate = mount(UTransfer, {
+      props: { ...baseProps, modelValue: [], searchable: true },
+      slots: {
+        'sub-component-icon-default': () => h('span', { class: 'icon-template' }, 'T'),
+      },
+    });
+    expect(fromTemplate.findAll('.icon-template')).toHaveLength(2);
+
+    const fromConfig = mount(UTransfer, {
+      props: {
+        ...baseProps,
+        modelValue: [],
+        searchable: true,
+        subComponents: {
+          icon: {
+            slots: { default: () => h('span', { class: 'icon-configured' }, 'C') },
+          },
+        },
+      },
+    });
+    expect(fromConfig.findAll('.icon-configured')).toHaveLength(2);
+  });
+
+  it('focus 聚焦首个可聚焦元素', () => {
+    const wrapper = mount(UTransfer, {
+      props: { ...baseProps, modelValue: [], searchable: true },
+      attachTo: document.body,
+    });
+    const vm = wrapper.vm as unknown as TransferExpose;
+    const first = wrapper.find('input, button, [tabindex="0"]').element as HTMLElement;
+    vm.focus();
+    expect(document.activeElement).toBe(first);
+    wrapper.unmount();
+  });
+
+  it('空数据默认渲染语言包空态文案', () => {
+    const wrapper = mount(UTransfer, {
+      props: { dataSource: [], modelValue: [], titles: ['Source', 'Target'], emptyText: 'Empty' },
+    });
+    expect(wrapper.find(`${sourcePanel} .u-transfer__empty`).text()).toBe('Empty');
+  });
+
+  it('搜索命中源列表说明时高亮片段', async () => {
+    const wrapper = mount(UTransfer, {
+      props: { ...baseProps, modelValue: [], searchable: true },
+    });
+    await wrapper.find(`${sourcePanel} input[type="search"]`).setValue('First');
+    const marks = wrapper.findAll(`${sourcePanel} .u-transfer__highlight`);
+    expect(marks.map((mark) => mark.text())).toEqual(['First']);
+  });
+
+  it('目标列表搜索命中主文案与说明时高亮', async () => {
+    const labelWrapper = mount(UTransfer, {
+      props: { ...baseProps, modelValue: ['a'], searchable: true },
+    });
+    await labelWrapper.find(`${targetPanel} input[type="search"]`).setValue('Alpha');
+    expect(labelWrapper.find(`${targetPanel} .u-transfer__highlight`).text()).toBe('Alpha');
+    labelWrapper.unmount();
+
+    const descWrapper = mount(UTransfer, {
+      props: { ...baseProps, modelValue: ['a'], searchable: true },
+    });
+    await descWrapper.find(`${targetPanel} input[type="search"]`).setValue('First');
+    expect(descWrapper.find(`${targetPanel} .u-transfer__highlight`).text()).toBe('First');
+    descWrapper.unmount();
+  });
+
+  it('移动端空数据渲染默认空态文案', () => {
+    document.documentElement.setAttribute('data-uilo-touch', '');
+    const wrapper = mount(UTransfer, {
+      props: { dataSource: [], modelValue: [], titles: ['Source', 'Target'], emptyText: 'Empty' },
+      attachTo: document.body,
+    });
+    expect(wrapper.find('.u-transfer__mobile').exists()).toBe(true);
+    expect(wrapper.find('.u-transfer__block--source .u-transfer__empty').text()).toBe('Empty');
+    wrapper.unmount();
   });
 });
