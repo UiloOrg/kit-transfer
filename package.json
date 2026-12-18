@@ -91,27 +91,5 @@
   },
   "publishConfig": {
     "access": "restricted"
-  },
-  "uilo": {
-    "name": "UTransfer",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "SizesDemo",
-      "SearchDemo",
-      "SelectAllDemo",
-      "OneWayDemo",
-      "TargetOrderDemo",
-      "StatesDemo",
-      "SlotsDemo",
-      "SubComponentsDemo",
-      "EventsDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
