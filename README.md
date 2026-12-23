@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-transfer/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Move options between two lists with search highlighting and custom filtering, optional select-all, one-way add, target ordering, error/warning states, panel footer slot and per-item add/remove actions on touch devices.
 
 - Category: Form

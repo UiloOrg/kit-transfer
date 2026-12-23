@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-transfer/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 在两个列表之间移动选项，支持搜索命中高亮与自定义过滤、可关闭全选、单向添加、目标排序、错误/警告状态、面板底部插槽以及移动端逐项添加/移除。
 
 - 分类：表单
