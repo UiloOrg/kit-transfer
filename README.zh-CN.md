@@ -12,7 +12,6 @@
 在两个列表之间移动选项，支持搜索命中高亮与自定义过滤、可关闭全选、单向添加、目标排序、错误/警告状态、面板底部插槽以及移动端逐项添加/移除。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-transfer](https://github.com/UiloOrg/kit-transfer)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/transfer](https://uiloorg.github.io/kit/zh-CN/components/transfer)
 
