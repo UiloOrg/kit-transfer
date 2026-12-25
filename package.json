@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-transfer",
   "version": "1.0.0",
-  "description": "Uilo base-vue UTransfer 穿梭框组件",
+  "description": "UTransfer transfer component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
